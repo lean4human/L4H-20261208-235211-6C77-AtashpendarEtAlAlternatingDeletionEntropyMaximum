@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-235211-6C77-AtashpendarEtAlAlternatingDeletionEntropyMaximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a uniformly random binary input $y$ of length $n$, transmit it through an independent deletion channel and observe a binary output $x$ of length $m$. Let $\\omega_x(y)$ count the increasing $m$-position masks in $y$ that yield $x$. The posterior input law and its Shannon entropy in bits are\n$$\np_{n,x}(y)=\\frac{\\omega_x(y)}{\\binom{n}{m}2^{n-m}},\\qquad\nH_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_{n,x}(y)\\log_2 p_{n,x}(y).\n$$\nUse $0\\log_2 0=0$. Let $a^{(m)}$ be the length-$m$ prefix of $1010\\ldots$. Does the alternating output maximize this entropy for every fixed positive output length and all sufficiently large input lengths? In symbols, does\n$$\n\\forall m\\ge1\\;\\exists N\\ge m\\;\\forall n>N\\;\\forall x\\in\\{0,1\\}^m,\n\\quad H_n(x)\\le H_n(a^{(m)})\n$$\nhold? The two alternating outputs have equal entropy by simultaneous bit complementation of inputs and outputs.",
+          "title": "Atashpendar–Mestel–Roscoe–Ryan on asymptotic entropy maximization by alternating deletion outputs",
+          "value": "The posterior entropy quantifies how much a deletion output reveals about a uniformly random input. The question asks which short output reveals the least when the input length grows at fixed output length."
+        },
+        "zh": {
+          "statement": "将均匀随机的长为 $n$ 的二进制输入 $y$ 通过各位独立删除的信道，观测到长为 $m$ 的输出 $x$。令 $\\omega_x(y)$ 为从 $y$ 中按升序选取 $m$ 个位置并得到 $x$ 的掩码数。输入的后验分布及其以比特计的 Shannon 熵为\n$$\np_{n,x}(y)=\\frac{\\omega_x(y)}{\\binom{n}{m}2^{n-m}},\\qquad\nH_n(x)=-\\sum_{y\\in\\{0,1\\}^n}p_{n,x}(y)\\log_2 p_{n,x}(y).\n$$\n约定 $0\\log_2 0=0$。令 $a^{(m)}$ 为 $1010\\ldots$ 的长度为 $m$ 的前缀。对每个固定的正输出长度，当输入长度充分大时，交替输出是否总能达到该熵的最大值？也就是问下式是否成立。\n$$\n\\forall m\\ge1\\;\\exists N\\ge m\\;\\forall n>N\\;\\forall x\\in\\{0,1\\}^m,\n\\quad H_n(x)\\le H_n(a^{(m)})\n$$\n同时对输入和输出逐位取反，得到两个交替输出的熵相等。",
+          "title": "Atashpendar、Mestel、Roscoe 与 Ryan 的交替删除输出渐近熵最大化问题",
+          "value": "后验熵衡量观察到删除输出后仍保留多少均匀随机输入的不确定性。此问考察在输出长度固定、输入长度增长时，哪个短输出泄露的输入信息最少。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arash Atashpendar",
+          "David Mestel",
+          "A. W. Roscoe",
+          "Peter Y. A. Ryan"
+        ],
+        "locator": "arXiv:1807.11609v1. Section V, printed and PDF p. 10, second sentence. Equations (1)–(3), p. 4, define the entropy. Theorem IV.6, p. 9, gives the eventual-in-n quantifier pattern.",
+        "path": "README.md",
+        "prior_credit": "Atashpendar, Roscoe and Ryan posed the finite-parameter entropy extremization conjecture in 2015. Atashpendar, Mestel, Roscoe and Ryan stated the fixed-output-length question in Section V in 2018, and Atashpendar restated it in his thesis. Singhvi, Sabary, Bar-Lev and Yaakobi established the single-deletion maximum. The pinned TrureTuring result supplies the strict coefficient inversion at length 348. Counting the one-position mask overlaps and using the 2018 Taylor estimate gives a written refutation for all sufficiently large input lengths at that output length.",
+        "revision": "b5137c5f4b8cac180d5301cfc0e045fb438ad1ee",
+        "sha256": "fdc54e765794e3a3bc8d3721c264b44620c96b6ac92aa0416ab92fe5900b7b99"
+      },
+      "state": "preparing",
+      "target_digest": "c2adb898add0b32fa50d997592e503ab92401a9a7028f7f5acc13cdbc52b7d5b"
+    }
+  }
 }
