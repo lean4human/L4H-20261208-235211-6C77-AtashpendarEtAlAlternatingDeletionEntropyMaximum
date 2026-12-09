@@ -24,6 +24,30 @@
           "value": "后验熵衡量观察到删除输出后仍保留多少均匀随机输入的不确定性。此问考察在输出长度固定、输入长度增长时，哪个短输出泄露的输入信息最少。"
         }
       },
+      "review": {
+        "boundary_cases": "m = 1 is included. n > N ≥ m ensures a positive normalizer. Complementation preserves posterior entropy, and ties are allowed.",
+        "correspondence": {
+          "conclusion": "For each m, the alternating word has at least as much posterior entropy as every other word of length m at every sufficiently large n.",
+          "correspondence": "The Lean input uses the same mask multiplicities, normalization, Shannon sum and eventual quantifiers as the bilingual statement and source.",
+          "definitions": "Binary position masks, the posterior law proportional to the number of masks, Shannon entropy in bits, and the 1010… prefix.",
+          "hypotheses": "Uniform binary input, uniformly chosen size-m mask conditional on output length, and positive output length held fixed.",
+          "reviewer": "site-review-TA3NGpm0TDPogbAgo3YHHfBNNWaebL_k4A99CiOhrlo",
+          "scope": "The question is the maximum in §V, second sentence. Conjecture IV.4 concerns the coefficient and the last sentence of §V concerns pairwise finite-parameter entropy ordering.",
+          "source_statement": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan, A Proof of Entropy Minimization for Outputs in Deletion Channels via Hidden Word Statistics, arXiv:1807.11609v1, printed and PDF page 10, §V, second sentence. The model and entropy are defined in §III-A(f)–(g), pp. 3–4, and the threshold pattern is explicit in Theorem IV.6, p. 9."
+        },
+        "dependencies": "§III-A(f)–(g), equations (1)–(3), Theorem IV.6, §V, and the imported Mathlib definitions.",
+        "domains": "Positive natural m, natural thresholds and input lengths n, and all functions Fin m → Bool and Fin n → Bool.",
+        "evidence": {
+          "audit_sha256": "7a0e6254f4d5994ec493049b1807d403648b4d99ea8d2614fd6e5f690e679471",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1e639effe8a8a4d3f5c927d8b19ad0d88c8d5f520915a162cfaab44cf62b1bd2"
+        },
+        "nonvacuity": "At each m one can choose arbitrarily long n and a compatible input for each output.",
+        "preparer": "site-publication-b5137c5f4b8cac180d5301cfc0e045fb438ad1ee",
+        "reviewer": "site-review-TA3NGpm0TDPogbAgo3YHHfBNNWaebL_k4A99CiOhrlo",
+        "source_sha256": "fdc54e765794e3a3bc8d3721c264b44620c96b6ac92aa0416ab92fe5900b7b99",
+        "target_digest": "c2adb898add0b32fa50d997592e503ab92401a9a7028f7f5acc13cdbc52b7d5b"
+      },
       "source": {
         "authors": [
           "Arash Atashpendar",
@@ -37,7 +61,7 @@
         "revision": "b5137c5f4b8cac180d5301cfc0e045fb438ad1ee",
         "sha256": "fdc54e765794e3a3bc8d3721c264b44620c96b6ac92aa0416ab92fe5900b7b99"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2adb898add0b32fa50d997592e503ab92401a9a7028f7f5acc13cdbc52b7d5b"
     }
   }
