@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Incompatible inputs have counted weight zero. Repeated bits may yield distinct compatible masks.",
+      "clause": "embedding-count",
+      "conclusion": "Equality with List.ofFn x selects exactly the masks that emit x.",
+      "definitions": "List.ofFn puts the positions in increasing order. List.sublists preserves duplicate subsequences arising from different masks.",
+      "dependencies": "arXiv:1807.11609v1, §III-A(b)–(f), and Mathlib List.sublists.",
+      "hypotheses": "The input and output are binary, with lengths n and m.",
+      "nonvacuity": "For n ≥ m, extending x by any suffix exhibits a compatible input.",
+      "quantifiers": "For each pair of words of lengths m and n, the count ranges over every increasing mask on the input.",
+      "scope_and_credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan, A Proof of Entropy Minimization for Outputs in Deletion Channels via Hidden Word Statistics, arXiv:1807.11609v1, printed and PDF page 10, §V, second sentence. The model and entropy are defined in §III-A(f)–(g), pp. 3–4, and the threshold pattern is explicit in Theorem IV.6, p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-probability inputs have zero entropy contribution.",
+      "clause": "posterior-entropy",
+      "conclusion": "The resulting function is H(Y | X = x) in equations (1)–(3).",
+      "definitions": "The denominator is the total mask weight. Real.negMulLog evaluates −p ln p and division by Real.log 2 converts to bits.",
+      "dependencies": "arXiv:1807.11609v1, §III-A(g), equations (1)–(3), and Mathlib negMulLog and Nat.choose.",
+      "hypotheses": "The input is uniform and the length-conditioned size-m mask is uniform. The proposition uses n > m.",
+      "nonvacuity": "For n ≥ m, each mask has 2^(n−m) input completions and the denominator is positive.",
+      "quantifiers": "The Shannon sum ranges over all binary words of length n.",
+      "scope_and_credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan, A Proof of Entropy Minimization for Outputs in Deletion Channels via Hidden Word Statistics, arXiv:1807.11609v1, printed and PDF page 10, §V, second sentence. The model and entropy are defined in §III-A(f)–(g), pp. 3–4, and the threshold pattern is explicit in Theorem IV.6, p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the two alternating words are the two one-bit words.",
+      "clause": "alternating-output",
+      "conclusion": "The word is the prescribed 1010… prefix. Complementing both words gives the other alternating word the same entropy.",
+      "definitions": "Even zero-based positions carry true, which represents 1.",
+      "dependencies": "arXiv:1807.11609v1, §IV-D and §V, and the bit-complement bijection on input words.",
+      "hypotheses": "For positive output length m, Fin m indexes positions from zero through m minus one, and Bool is the binary alphabet.",
+      "nonvacuity": "Every positive m has the indicated prefix.",
+      "quantifiers": "The representative is defined at every position of every length m.",
+      "scope_and_credit": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan, A Proof of Entropy Minimization for Outputs in Deletion Channels via Hidden Word Statistics, arXiv:1807.11609v1, printed and PDF page 10, §V, second sentence. The model and entropy are defined in §III-A(f)–(g), pp. 3–4, and the threshold pattern is explicit in Theorem IV.6, p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty output has a unique word, so including m = 0 adds a trivial comparison. At x = a^(m) equality holds.",
+      "clause": "eventual-maximum",
+      "conclusion": "Alternating output attains the maximum with equality permitted.",
+      "definitions": "The definition uses the posterior Shannon entropy and the representative alternating word.",
+      "dependencies": "arXiv:1807.11609v1, §V second sentence and the quantifier pattern of Theorem IV.6.",
+      "hypotheses": "The threshold can always be increased to m. The words compared at a given n have the same output length.",
+      "nonvacuity": "There are arbitrarily large admissible n for each m and the alternative output set is finite and nonempty.",
+      "quantifiers": "For every fixed positive m, choose N before quantifying over all n > N and all words x of length m.",
+      "scope_and_credit": "Atashpendar, Roscoe and Ryan posed the finite-parameter extremization conjecture in 2015. The four authors of arXiv:1807.11609v1 isolated the fixed-output-length question in 2018 and supplied the entropy Taylor estimate. Atashpendar restated the question in thesis §6.4. Singhvi, Sabary, Bar-Lev and Yaakobi proved the single-deletion maximum in Theorem 5 of arXiv:2407.10026v2. At 28ebd83de70cc263bb273b1f5140cffafc25301c, TrureTuring certified the strict coefficient inversion at length 348. The asymptotic entropy implication has a written derivation from mask overlaps and the Taylor estimate.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1e639effe8a8a4d3f5c927d8b19ad0d88c8d5f520915a162cfaab44cf62b1bd2",
+  "repository": "lean4human/L4H-20261208-235211-6C77-AtashpendarEtAlAlternatingDeletionEntropyMaximum",
+  "reviewer_operation": "site-review-TA3NGpm0TDPogbAgo3YHHfBNNWaebL_k4A99CiOhrlo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Arash Atashpendar, David Mestel, A. W. Roscoe and Peter Y. A. Ryan, A Proof of Entropy Minimization for Outputs in Deletion Channels via Hidden Word Statistics, arXiv:1807.11609v1, printed and PDF page 10, §V, second sentence. The model and entropy are defined in §III-A(f)–(g), pp. 3–4, and the threshold pattern is explicit in Theorem IV.6, p. 9. The two substantive demands are that 1010… attain a maximum over outputs and that this hold for every fixed positive m for all sufficiently large n. The candidate Lean input and both languages of the accepted publication payload preserve these demands and the entropy model. The two neighboring records concern separate propositions.",
+  "source_digest": "fdc54e765794e3a3bc8d3721c264b44620c96b6ac92aa0416ab92fe5900b7b99",
+  "target_id": "proposition"
+}
